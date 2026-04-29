@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de Contacto QR</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 30px;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 250px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #qrcode {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Generador de QR de Contacto</h2>
+
+  <input type="text" id="nombre" placeholder="Nombre">
+  <input type="text" id="telefono" placeholder="Teléfono">
+  <input type="text" id="email" placeholder="Email">
+
+  <button onclick="generarQR()">Generar QR</button>
+
+  <div id="qrcode"></div>
+
+ <script>
+function generarQR() {
+  let nombre = document.getElementById("nombre").value;
+  let telefono = document.getElementById("telefono").value;
+  let email = document.getElementById("email").value;
+
+  let vCard = 
+`BEGIN:VCARD
+VERSION:3.0
+FN:${nombre}
+N:${nombre};;;
+TEL;TYPE=CELL:${telefono}
+EMAIL:${email}
+END:VCARD`;
+
+  document.getElementById("qrcode").innerHTML = "";
+
+  new QRCode(document.getElementById("qrcode"), {
+    text: vCard,
+    width: 220,
+    height: 220
+  });
+}
+</script>
+</body>
+</html>
